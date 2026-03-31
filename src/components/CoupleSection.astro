@@ -1,0 +1,61 @@
+---
+const milestones = [
+  { emoji: "💐", label: "Primera cita", date: "Mar 2020" },
+  { emoji: "💍", label: "Compromiso", date: "Feb 2025" },
+  { emoji: "💒", label: "Boda", date: "Nov 2025" },
+];
+---
+
+<section class="wedding-section text-center">
+  <div class="scroll-reveal">
+    <p class="wedding-subtitle mb-2">Nuestra Historia</p>
+    <h2 class="wedding-title text-3xl mb-6">Un amor que crece</h2>
+  </div>
+
+  <div class="relative rounded-2xl overflow-hidden shadow-xl mb-8 scroll-reveal" style="animation-delay: 0.2s">
+    <img
+      src="/wedding-hero.jpg"
+      alt="Valentina y Sebastián"
+      class="w-full h-80 object-cover"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-wedding-warm-brown/30 to-transparent" />
+  </div>
+
+  <p class="wedding-body leading-relaxed scroll-reveal" style="animation-delay: 0.4s">
+    Nos conocimos una tarde de primavera y desde entonces supimos que
+    queríamos caminar juntos por siempre. Después de 5 años de aventuras,
+    risas y amor incondicional, estamos listos para dar el siguiente paso.
+  </p>
+
+  <div class="wedding-divider" />
+
+  <div class="grid grid-cols-3 gap-4 text-center scroll-reveal" style="animation-delay: 0.6s">
+    {milestones.map((item, i) => (
+      <div class="wedding-card scroll-reveal" style={`animation-delay: ${0.7 + i * 0.15}s`}>
+        <span class="text-2xl mb-2 block">{item.emoji}</span>
+        <p class="font-display text-sm text-wedding-warm-brown font-medium">{item.label}</p>
+        <p class="text-xs text-muted-foreground mt-1">{item.date}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  .scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("visible")),
+    { rootMargin: "-50px" }
+  );
+  document.querySelectorAll(".scroll-reveal").forEach((el) => observer.observe(el));
+</script>

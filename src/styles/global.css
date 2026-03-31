@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lato:wght@300;400;700&display=swap');
+
+@theme {
+  --color-background: hsl(30 30% 96%);
+  --color-foreground: hsl(20 20% 20%);
+
+  --color-card: hsl(30 25% 94%);
+  --color-card-foreground: hsl(20 20% 20%);
+
+  --color-muted: hsl(30 15% 90%);
+  --color-muted-foreground: hsl(20 10% 50%);
+
+  --color-primary: hsl(12 45% 55%);
+  --color-primary-foreground: hsl(30 30% 96%);
+
+  --color-border: hsl(30 20% 85%);
+  --color-input: hsl(30 20% 85%);
+  --color-ring: hsl(12 45% 55%);
+
+  --color-wedding-cream: hsl(35 40% 92%);
+  --color-wedding-terracotta: hsl(12 45% 55%);
+  --color-wedding-sage: hsl(145 20% 55%);
+  --color-wedding-dusty-rose: hsl(350 35% 65%);
+  --color-wedding-gold: hsl(38 60% 55%);
+  --color-wedding-warm-brown: hsl(20 30% 35%);
+
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Lato', sans-serif;
+
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .wedding-section {
+    @apply px-6 py-16 max-w-lg mx-auto;
+  }
+
+  .wedding-title {
+    font-family: var(--font-display);
+    @apply text-4xl font-medium tracking-wide;
+    color: var(--color-wedding-warm-brown);
+  }
+
+  .wedding-subtitle {
+    font-family: var(--font-display);
+    @apply text-lg italic;
+    color: var(--color-wedding-terracotta);
+  }
+
+  .wedding-body {
+    font-family: var(--font-body);
+    @apply text-base font-light leading-relaxed;
+    color: var(--color-muted-foreground);
+  }
+
+  .wedding-divider {
+    @apply w-16 h-px mx-auto my-8;
+    background: linear-gradient(90deg, transparent, var(--color-wedding-terracotta), transparent);
+  }
+
+  .wedding-card {
+    @apply rounded-2xl p-6 backdrop-blur-sm;
+    background: color-mix(in srgb, var(--color-wedding-cream) 70%, transparent);
+    border: 1px solid var(--color-border);
+  }
+
+  .gallery-grid-item {
+    @apply rounded-xl overflow-hidden shadow-lg;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .gallery-grid-item:hover {
+    transform: scale(1.03);
+  }
+}
+
+@layer utilities {
+  .text-gradient-wedding {
+    background: linear-gradient(135deg, var(--color-wedding-terracotta), var(--color-wedding-dusty-rose));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}

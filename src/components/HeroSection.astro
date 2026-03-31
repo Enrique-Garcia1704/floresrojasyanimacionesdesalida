@@ -1,0 +1,123 @@
+---
+const floralTop = "/floral-top.png";
+const floralBottom = "/floral-bottom.png";
+---
+
+<section class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background px-6">
+  <!-- Floral top -->
+  <img
+    src={floralTop}
+    alt="Decoración floral"
+    class="absolute top-0 left-1/2 -translate-x-1/2 w-72 pointer-events-none animate-floral-top"
+  />
+
+  <!-- Content -->
+  <div class="relative z-10 text-center mt-24 mb-20">
+    <p class="wedding-subtitle mb-2 animate-fade-in" style="animation-delay: 0.3s">
+      Nos casamos
+    </p>
+
+    <h1
+      class="font-display text-5xl sm:text-6xl font-medium tracking-wide leading-tight text-wedding-warm-brown animate-fade-up"
+      style="animation-delay: 0.5s"
+    >
+      Valentina
+      <span class="block text-2xl font-light italic text-wedding-terracotta my-3">&amp;</span>
+      Sebastián
+    </h1>
+
+    <div class="wedding-divider animate-scale-x" style="animation-delay: 0.9s" />
+
+    <p
+      class="wedding-body text-lg tracking-widest uppercase animate-fade-in"
+      style="animation-delay: 1.1s"
+    >
+      15 de Noviembre, 2025
+    </p>
+
+    <p class="wedding-body mt-2 animate-fade-in" style="animation-delay: 1.3s">
+      Hacienda Los Rosales · Guadalajara, México
+    </p>
+  </div>
+
+  <!-- Countdown -->
+  <div class="relative z-10 flex gap-6 mb-20 animate-fade-up" style="animation-delay: 1.5s">
+    {[
+      { value: "243", label: "Días" },
+      { value: "05", label: "Horas" },
+      { value: "32", label: "Min" },
+    ].map((item) => (
+      <div class="text-center">
+        <span class="font-display text-3xl text-wedding-terracotta font-semibold">
+          {item.value}
+        </span>
+        <p class="text-xs uppercase tracking-widest text-muted-foreground mt-1">
+          {item.label}
+        </p>
+      </div>
+    ))}
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce-slow">
+    <div class="w-6 h-10 rounded-full border-2 border-wedding-terracotta/40 flex items-start justify-center p-1.5">
+      <div class="w-1.5 h-3 rounded-full bg-wedding-terracotta/60" />
+    </div>
+  </div>
+
+  <!-- Floral bottom -->
+  <img
+    src={floralBottom}
+    alt="Decoración floral"
+    class="absolute bottom-0 left-1/2 -translate-x-1/2 w-80 pointer-events-none animate-floral-bottom"
+    style="animation-delay: 0.3s"
+  />
+</section>
+
+<style>
+  @keyframes floralTop {
+    from { opacity: 0; transform: translateX(-50%) translateY(-40px); }
+    to   { opacity: 0.8; transform: translateX(-50%) translateY(0); }
+  }
+  @keyframes floralBottom {
+    from { opacity: 0; transform: translateX(-50%) translateY(40px); }
+    to   { opacity: 0.7; transform: translateX(-50%) translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scaleX {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+  @keyframes bounceSlow {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(8px); }
+  }
+
+  .animate-floral-top {
+    animation: floralTop 1.2s ease-out both;
+  }
+  .animate-floral-bottom {
+    animation: floralBottom 1.2s ease-out both;
+  }
+  .animate-fade-in {
+    opacity: 0;
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+  .animate-fade-up {
+    opacity: 0;
+    animation: fadeUp 1s ease-out forwards;
+  }
+  .animate-scale-x {
+    animation: scaleX 0.8s ease-out both;
+  }
+  .animate-bounce-slow {
+    animation: bounceSlow 2s ease-in-out infinite;
+  }
+</style>

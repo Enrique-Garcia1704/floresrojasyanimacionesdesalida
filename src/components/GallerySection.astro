@@ -1,0 +1,100 @@
+---
+const images = [
+  { src: "/gallery-1.jpg", alt: "Detalles de boda", span: "col-span-1" },
+  { src: "/gallery-2.jpg", alt: "Mesa de recepción", span: "col-span-1" },
+  { src: "/gallery-3.jpg", alt: "Ramo de novia", span: "col-span-2" },
+  { src: "/gallery-4.jpg", alt: "Arco floral", span: "col-span-1" },
+  { src: "/gallery-5.jpg", alt: "Primer baile", span: "col-span-1" },
+  { src: "/gallery-6.jpg", alt: "Pastel de bodas", span: "col-span-2" },
+];
+---
+
+<section class="wedding-section">
+  <div class="text-center mb-10 scroll-reveal">
+    <p class="wedding-subtitle mb-2">Momentos Especiales</p>
+    <h2 class="wedding-title text-3xl">Galería</h2>
+  </div>
+
+  <div class="grid grid-cols-2 gap-3">
+    {images.map((img, i) => (
+      <div
+        class={`gallery-grid-item cursor-pointer scroll-reveal ${img.span}`}
+        style={`animation-delay: ${i * 0.1}s`}
+        data-index={i}
+      >
+        <img
+          src={img.src}
+          alt={img.alt}
+          class="w-full h-40 object-cover"
+          loading="lazy"
+        />
+      </div>
+    ))}
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-wedding-warm-brown/80 backdrop-blur-sm p-4">
+    <div class="relative max-w-sm w-full">
+      <img id="lightbox-img" src="" alt="" class="w-full rounded-2xl shadow-2xl" />
+      <button
+        id="lightbox-close"
+        class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-background flex items-center justify-center shadow-lg"
+        aria-label="Cerrar"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
+  .scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  #lightbox {
+    display: none;
+  }
+  #lightbox.open {
+    display: flex;
+  }
+</style>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("visible")),
+    { rootMargin: "-30px" }
+  );
+  document.querySelectorAll(".scroll-reveal").forEach((el) => observer.observe(el));
+
+  // Lightbox
+  const images = [
+    { src: "/gallery-1.jpg", alt: "Detalles de boda" },
+    { src: "/gallery-2.jpg", alt: "Mesa de recepción" },
+    { src: "/gallery-3.jpg", alt: "Ramo de novia" },
+    { src: "/gallery-4.jpg", alt: "Arco floral" },
+    { src: "/gallery-5.jpg", alt: "Primer baile" },
+    { src: "/gallery-6.jpg", alt: "Pastel de bodas" },
+  ];
+
+  const lightbox = document.getElementById("lightbox")!;
+  const lightboxImg = document.getElementById("lightbox-img") as HTMLImageElement;
+
+  document.querySelectorAll<HTMLElement>(".gallery-grid-item").forEach((el) => {
+    el.addEventListener("click", () => {
+      const i = Number(el.dataset.index);
+      lightboxImg.src = images[i].src;
+      lightboxImg.alt = images[i].alt;
+      lightbox.classList.add("open");
+    });
+  });
+
+  document.getElementById("lightbox-close")!.addEventListener("click", () => lightbox.classList.remove("open"));
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+</script>

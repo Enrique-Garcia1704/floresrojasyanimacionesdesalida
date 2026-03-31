@@ -1,0 +1,103 @@
+---
+const floralBottom = "/floral-bottom.png";
+---
+
+<section class="relative wedding-section text-center overflow-hidden">
+  <div class="scroll-reveal">
+    <p class="wedding-subtitle mb-2">¿Nos acompañas?</p>
+    <h2 class="wedding-title text-3xl mb-8">Confirma tu Asistencia</h2>
+  </div>
+
+  <!-- Form -->
+  <form id="rsvp-form" class="space-y-4 scroll-reveal" style="animation-delay: 0.2s">
+    <input
+      type="text"
+      name="name"
+      placeholder="Tu nombre completo"
+      required
+      class="w-full px-4 py-3 rounded-xl bg-wedding-cream border border-border text-foreground placeholder:text-muted-foreground/50 font-body text-sm focus:outline-none focus:ring-2 focus:ring-wedding-terracotta/30"
+    />
+    <select
+      name="guests"
+      required
+      class="w-full px-4 py-3 rounded-xl bg-wedding-cream border border-border text-foreground font-body text-sm focus:outline-none focus:ring-2 focus:ring-wedding-terracotta/30"
+    >
+      <option value="">¿Cuántos asistirán?</option>
+      <option value="1">1 persona</option>
+      <option value="2">2 personas</option>
+      <option value="3">3 personas</option>
+      <option value="4">4 personas</option>
+    </select>
+    <textarea
+      name="message"
+      placeholder="Mensaje para los novios (opcional)"
+      rows={3}
+      class="w-full px-4 py-3 rounded-xl bg-wedding-cream border border-border text-foreground placeholder:text-muted-foreground/50 font-body text-sm focus:outline-none focus:ring-2 focus:ring-wedding-terracotta/30 resize-none"
+    />
+    <button
+      type="submit"
+      class="w-full py-3 rounded-xl bg-wedding-terracotta text-primary-foreground font-display text-lg tracking-wide shadow-lg transition-transform active:scale-95 hover:scale-[1.02]"
+    >
+      Confirmar Asistencia
+    </button>
+  </form>
+
+  <!-- Success state -->
+  <div id="rsvp-success" class="wedding-card py-10 hidden">
+    <div class="animate-pulse-heart">
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-wedding-dusty-rose mx-auto mb-4"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+    </div>
+    <h3 class="font-display text-2xl text-wedding-warm-brown mb-2">¡Gracias!</h3>
+    <p class="wedding-body">Tu confirmación ha sido recibida. ¡Nos vemos pronto!</p>
+  </div>
+
+  <!-- Footer -->
+  <div class="mt-16 text-center scroll-reveal" style="animation-delay: 0.3s">
+    <p class="font-display text-xl text-wedding-warm-brown italic">
+      "El amor no se mide en tiempo, sino en momentos"
+    </p>
+    <div class="wedding-divider" />
+    <p class="text-xs text-muted-foreground uppercase tracking-widest">
+      Valentina &amp; Sebastián · 2025
+    </p>
+  </div>
+
+  <img
+    src={floralBottom}
+    alt=""
+    class="absolute bottom-0 left-1/2 -translate-x-1/2 w-72 opacity-40 pointer-events-none"
+  />
+</section>
+
+<style>
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  .scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @keyframes pulseHeart {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.2); }
+  }
+  .animate-pulse-heart {
+    animation: pulseHeart 2s ease-in-out infinite;
+  }
+</style>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("visible")),
+    { rootMargin: "-50px" }
+  );
+  document.querySelectorAll(".scroll-reveal").forEach((el) => observer.observe(el));
+
+  document.getElementById("rsvp-form")!.addEventListener("submit", (e) => {
+    e.preventDefault();
+    document.getElementById("rsvp-form")!.classList.add("hidden");
+    document.getElementById("rsvp-success")!.classList.remove("hidden");
+  });
+</script>
